@@ -188,7 +188,7 @@ function SolutionsPage() {
       h(
         "aside",
         { className: "solutions-cta" },
-        h("img", { className: "solutions-cta-photo", src: "assets/sofrete-truck-sunset.png", alt: "", "aria-hidden": "true" }),
+        h("img", { className: "solutions-cta-photo", src: "assets/sofrete-truck-hero.png", alt: "", "aria-hidden": "true" }),
         h("span", { className: "solutions-cta-icon", "aria-hidden": "true" }, h(Icon, { name: "target" })),
         h("div", { className: "solutions-cta-copy" }, h("strong", null, "Tecnologia a favor", h("br", null), "do seu lucro."), h("p", null, "A SÓ FRETE está sempre um passo à frente.")),
         h("a", { className: "button button-yellow", href: contact }, "Fale com a Sofrete", h(Icon, { name: "arrow" }))

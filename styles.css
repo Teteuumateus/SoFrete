@@ -3267,3 +3267,192 @@ a {
   color: var(--yellow);
   font-size: 22px;
 }
+
+/* ===== Soluções: escala igual ao Início, rodapé no fim da tela ===== */
+#root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+#conteudo {
+  flex: 1 0 auto;
+}
+
+@media (min-width: 641px) {
+  .solutions-page {
+    padding: 8px 0 36px;
+  }
+
+  .solutions-layout {
+    gap: 18px;
+  }
+
+  .solutions-hero {
+    height: clamp(300px, 28vw, 380px);
+    border-radius: 16px;
+  }
+
+  .solutions-hero-copy {
+    width: 54%;
+    padding: 44px 40px;
+  }
+
+  .solutions-label {
+    min-height: 26px;
+    margin-bottom: 14px;
+    padding: 2px 14px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .solutions-hero-copy h1 {
+    max-width: 560px;
+    margin-bottom: 14px;
+    font-size: clamp(36px, 4.4vw, 56px);
+    letter-spacing: -2.4px;
+  }
+
+  .solutions-hero-copy p {
+    max-width: 440px;
+    margin-bottom: 22px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .solutions-page .button-yellow {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 13px;
+  }
+
+  .solutions-phone {
+    right: 14%;
+    width: clamp(190px, 18vw, 250px);
+    height: clamp(290px, 28vw, 380px);
+  }
+
+  .solutions-grid {
+    gap: 16px;
+  }
+
+  .solution-card {
+    min-height: 150px;
+    padding: 24px 26px;
+    border-radius: 14px;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .solution-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(115, 234, 0, 0.5);
+  }
+
+  .solution-icon,
+  .solution-icon .icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .solution-icon {
+    margin-bottom: 12px;
+  }
+
+  .solution-card h2 {
+    margin-bottom: 6px;
+    font-size: 17px;
+  }
+
+  .solution-card p {
+    max-width: 280px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .solutions-cta {
+    min-height: 130px;
+    grid-template-columns: 64px 1fr auto;
+    gap: 18px;
+    padding: 22px 32px;
+    border-radius: 16px;
+  }
+
+  .solutions-cta-icon .icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .solutions-cta-copy strong {
+    font-size: 26px;
+    letter-spacing: -0.8px;
+  }
+
+  .solutions-cta-copy p {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .solutions-cta .button-yellow {
+    min-height: 46px;
+    padding: 0 22px;
+    font-size: 13px;
+  }
+
+  .solutions-cta-photo {
+    right: 14%;
+    bottom: 0;
+    width: 44%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (min-width: 641px) {
+  .solutions-cta-photo {
+    right: 21%;
+    width: 36%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+  }
+}
+
+/* Início: foto com proporção fixa (16:9), igual em qualquer tamanho de tela */
+@media (min-width: 641px) {
+  .hero {
+    min-height: 410px;
+  }
+
+  .hero-photo-wrap {
+    top: 84px;
+    right: 0;
+    left: auto;
+    width: min(40vw, 560px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-photo-wrap::after {
+    inset: 0;
+    width: auto;
+  }
+
+  .hero-photo-wrap::before {
+    top: -12%;
+    bottom: -12%;
+    right: 79%;
+    left: auto;
+    width: 72%;
+  }
+}
