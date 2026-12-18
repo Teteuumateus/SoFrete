@@ -1,0 +1,12 @@
+SOFRETE — SITE INSTITUCIONAL
+
+Como visualizar:
+1. Abra index.html em um navegador com acesso à internet.
+
+Personalizações pendentes antes de publicar:
+- Confirmar ou substituir contato@sofrete.com.br pelo e-mail oficial.
+- Atualizar os links de contato quando houver um canal oficial de WhatsApp ou redes sociais.
+- O formulário de contato prepara uma mensagem no aplicativo de e-mail do visitante; não há envio ou armazenamento de dados no site.
+- Confirme o endereço de e-mail e configure um serviço de envio se quiser receber mensagens diretamente pelo site.
+
+O site é uma página React sem etapa de build: app.js usa React e ReactDOM carregados por CDN, e styles.css contém os estilos responsivos. A fonte DM Sans e as imagens também são carregadas da internet; sem conexão, o navegador usará uma fonte alternativa e o conteúdo React não será carregado.
