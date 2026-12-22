@@ -27,6 +27,7 @@ $O = [string][char]0x00D3
 $vars['M'] = '<span class="marca" role="img" aria-label="S' + $O + 'FRETE"><span aria-hidden="true"><b>S</b>' + $O + '<b>F</b>RETE</span></span>'
 $vars['NOME'] = 'S' + $O + 'FRETE'
 $Base = $Base.TrimEnd('/'); $vars['base'] = $Base
+$vars['ver'] = (Get-Date).ToString('yyyyMMddHHmmss')   # versao nos arquivos: evita cache velho no navegador
 
 # ---------- limpar e copiar public/ ----------
 # Videos grandes (.mp4/.webm) nao sao apagados nem recopiados se nao mudaram (o servidor/navegador pode estar usando).
