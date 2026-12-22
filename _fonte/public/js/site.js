@@ -179,6 +179,7 @@
 
 /* ---------- aba ativa do menu (verde + linha) ---------- */
 (function () {
+  var BASE = (document.querySelector('meta[name="base-path"]') || { content: '' }).content;
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
   if (!links.length) return;
   function marca(id) {
