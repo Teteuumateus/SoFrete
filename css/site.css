@@ -509,3 +509,24 @@ html[data-tema="claro"] .faixa-conf::after{border-bottom-color:rgba(58,112,0,.35
 .video-mot h3{margin-bottom:18px}
 .video-mot .filme-capa{border-color:rgba(115,234,0,.3);background:#000}
 .video-mot-sec{margin-top:clamp(48px,7vw,80px)}
+
+/* ---- cabeçalho no celular: tudo numa linha, sem quebrar ---- */
+.topo-acoes .btn-sm{white-space:nowrap;flex:none}
+.topo-acoes{flex:none}
+.brand{flex:none;min-width:0}
+@media (max-width:640px){
+  .menu-btn span{display:none}
+  .menu-btn{width:44px;padding:0;justify-content:center}
+}
+@media (max-width:520px){
+  .brand-nome{display:none}
+  .topo-in{gap:8px}
+  .topo-acoes{gap:8px}
+  .topo-acoes .btn-sm{padding:10px 14px;font-size:.98rem}
+}
+@media (max-width:359px){
+  .brand img{height:34px}
+  .topo-acoes .btn-sm{padding:10px 10px;font-size:.92rem}
+}
+.seletor button,.abas button{white-space:nowrap}
+@media (max-width:359px){.seletor button,.abas button{padding:8px 14px;font-size:.94rem}}
