@@ -1,0 +1,39 @@
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a class="brand" href="/" aria-label="{{NOME}} — página inicial">
+          <img class="logo-e" src="/marca/sofrete-simbolo.png" width="78" height="48" alt=""><img class="logo-c" src="/marca/sofrete-simbolo-claro.png" width="78" height="48" alt="">
+          <span class="brand-nome">{{M}}</span>
+        </a>
+        <p>Plataforma brasileira de fretes rodoviários, com empresas e motoristas conferidos.</p>
+      </div>
+      <nav aria-label="Seções">
+        <h2>O site</h2>
+        <a href="/#empresas">Para empresas</a>
+        <a href="/#motoristas">Para motoristas</a>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/seguranca/">Dicas de segurança</a>
+        <a href="/sobre/">Sobre nós</a>
+        <a href="/contato/">Contato</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="{{url.termos}}">Termos de Uso</a>
+        <a href="{{url.privacidade}}">Política de Privacidade</a>
+        <!--if:rodape.redesSociais--><a href="{{redes.instagram}}">Instagram</a><a href="{{redes.linkedin}}">LinkedIn</a><!--/if:rodape.redesSociais-->
+      </nav>
+      <div>
+        <h2>Acesso</h2>
+        <a href="{{url.cadastroEmpresa}}">Cadastrar minha empresa</a>
+        <a href="{{url.entrarEmpresa}}">Portal da empresa</a>
+        <a href="{{url.app}}">App do motorista</a>
+      </div>
+    </div>
+    <div class="rodape-legal">
+      <p>{{empresa.razao}} · CNPJ {{empresa.cnpj}}</p>
+      <p>A {{M}} é uma plataforma de intermediação de fretes; não é transportadora.</p>
+      <p>© 2026 {{empresa.razao}}</p>
+    </div>
+  </div>
+</footer>

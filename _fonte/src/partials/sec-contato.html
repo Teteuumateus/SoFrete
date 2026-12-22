@@ -1,0 +1,37 @@
+<section class="sec escuro" id="contato" aria-labelledby="con-t">
+  <div class="wrap">
+    <header class="sec-cab sec-cab-e" data-reveal>
+      <p class="kicker">Contato</p>
+      <h2 id="con-t">Vamos começar?</h2>
+      <p class="sub sub-e">Escolha o seu caminho. O cadastro é feito direto na plataforma.</p>
+    </header>
+    <div class="con-grade">
+      <div class="con-caminhos" data-reveal>
+        <a class="con-card" href="{{url.cadastroEmpresa}}" data-evento="contato-empresa"><svg class="ic ic-l" aria-hidden="true"><use href="#i-building"/></svg><div><b>Sou empresa</b><span>Cadastrar minha empresa e publicar frete</span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="con-card" href="{{url.app}}" data-evento="contato-motorista"><svg class="ic ic-l" aria-hidden="true"><use href="#i-truck"/></svg><div><b>Sou motorista</b><span>Acessar o app</span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="con-dados" data-reveal>
+        <h3>Dados da empresa</h3>
+        <dl>
+          <dt>Razão social</dt><dd>{{empresa.razao}}</dd>
+          <dt>CNPJ</dt><dd>{{empresa.cnpj}}</dd>
+        </dl>
+        <!--if:contato.email--><p><b>E-mail:</b> {{contato.email}}</p><!--/if:contato.email-->
+        <!--if:contato.telefone--><p><b>Telefone:</b> {{contato.telefone}}</p><!--/if:contato.telefone-->
+        <!--if:contato.whatsapp--><p><b>WhatsApp:</b> {{contato.whatsapp}}</p><!--/if:contato.whatsapp-->
+      </div>
+    </div>
+    <!--if:contato.formulario-->
+    <form class="form-contato" method="post" action="#" novalidate data-reveal>
+      <p class="sub-e">Formulário pronto; falta definir o destino (e-mail ou Supabase) antes de ligar.</p>
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>Sou<select name="perfil"><option>Empresa</option><option>Motorista</option></select></label>
+      <label>E-mail ou telefone<input name="contato" required></label>
+      <label>Mensagem<textarea name="mensagem" rows="4" required></textarea></label>
+      <label class="hp" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="aceite"><input type="checkbox" name="aceite" required> Li e aceito a <a href="{{url.privacidade}}">Política de Privacidade</a>.</label>
+      <button class="btn btn-lim" type="submit">Enviar</button>
+    </form>
+    <!--/if:contato.formulario-->
+  </div>
+</section>

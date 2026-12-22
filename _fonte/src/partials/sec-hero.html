@@ -1,0 +1,75 @@
+<section class="hero escuro" aria-label="Apresentação">
+  <svg class="hero-estrada" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path d="M-40 520 C 260 420, 420 560, 700 430 S 1180 300, 1500 360" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>
+    <path d="M-40 560 C 260 460, 420 600, 700 470 S 1180 340, 1500 400" fill="none" stroke="currentColor" stroke-width="2" opacity=".2"/>
+    <path d="M-40 540 C 260 440, 420 580, 700 450 S 1180 320, 1500 380" fill="none" stroke="var(--limao)" stroke-width="3" stroke-dasharray="22 20" class="faixa-anim" opacity=".55"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="seletor" role="tablist" aria-label="Escolha quem você é">
+        <button type="button" role="tab" id="tab-emp" aria-selected="true" aria-controls="hero-emp" data-para="empresa" data-evento="hero-sou-empresa">Sou empresa</button>
+        <button type="button" role="tab" id="tab-mot" aria-selected="false" aria-controls="hero-mot" data-para="motorista" data-evento="hero-sou-motorista" tabindex="-1">Sou motorista</button>
+      </div>
+
+      <div class="hero-pane hero-emp" id="hero-emp" role="tabpanel" aria-labelledby="tab-emp">
+        <h1>Sua carga com quem você pode <span class="dest">confiar.</span></h1>
+        <p class="lead">Publique seu frete e escolha entre motoristas conferidos, classificados e perto da sua carga.</p>
+        <div class="botoes">
+          <a class="btn btn-lim btn-gr" href="{{url.cadastroEmpresa}}" data-evento="hero-publicar">Publicar meu frete <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ctn btn-gr" href="#como-funciona" data-evento="hero-como-funciona">Ver como funciona</a>
+        </div>
+      </div>
+
+      <div class="hero-pane hero-mot" id="hero-mot" role="tabpanel" aria-labelledby="tab-mot">
+        <h1>Frete de empresa validada, que <span class="dest">dá lucro.</span></h1>
+        <p class="lead">Ache fretes perto de você, de empresas conferidas, classificadas e validadas, e saiba antes se a viagem compensa.</p>
+        <div class="botoes">
+          <a class="btn btn-lim btn-gr" href="{{url.app}}" data-evento="hero-motorista-comecar">Começar agora <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-vis" aria-hidden="false">
+      <svg class="mapa" viewBox="0 0 400 400" role="img" aria-label="Mapa do Brasil com uma rota de frete entre o Mato Grosso e o porto de Santos">
+        <path class="mapa-br" d="M138 2 L224 13 L240 40 L255 65 L295 80 L330 85 L360 95 L390 110 L391 135 L370 165 L350 195 L350 235 L335 265 L320 285 L290 292 L255 315 L253 340 L235 365 L206 392 L164 357 L183 337 L202 327 L194 310 L185 295 L162 277 L160 255 L165 235 L156 218 L138 217 L125 195 L90 173 L53 165 L32 165 L11 150 L1 130 L8 100 L40 97 L41 75 L40 57 L70 40 L90 43 L100 15 Z"/>
+        <path class="rota-bg" d="M183 180 C 200 240, 250 250, 277 294"/>
+        <path class="rota" d="M183 180 C 200 240, 250 250, 277 294"/>
+        <circle class="pt" cx="183" cy="180" r="7"/><circle class="pt" cx="277" cy="294" r="7"/>
+        <circle class="pt-pulso" cx="183" cy="180" r="7"/>
+        <text x="132" y="170" class="rot">Origem</text><text x="289" y="312" class="rot">Destino</text>
+      </svg>
+
+      <div class="cartao-portal hero-card-emp" data-reveal>
+        <div class="cp-topo"><span class="cp-ex">Exemplo ilustrativo</span><span class="cp-tit">Soja · Origem MT → Destino SP</span></div>
+        <p class="cp-num"><strong>3</strong> motoristas interessados</p>
+        <ul class="cp-lista">
+          <li><span class="av">C</span><div><b>Carlos M.</b><small>Caminhão 6 eixos · graneleiro · 12 km da origem</small><span class="marcas"><i>CNH válida ✓</i><i>CPF conferido ✓</i></span></div><span class="nivel n-ouro">Ouro</span></li>
+          <li><span class="av">R</span><div><b>Rogério A.</b><small>Caminhão 6 eixos · graneleiro · 40 km da origem</small><span class="marcas"><i>CNH válida ✓</i><i>RNTRC ativo ✓</i></span></div><span class="nivel n-prata">Prata</span></li>
+          <li><span class="av">E</span><div><b>Eduardo S.</b><small>Caminhão 5 eixos · graneleiro · 95 km da origem</small><span class="marcas"><i>CNH válida ✓</i></span></div><span class="nivel n-bronze">Bronze</span></li>
+        </ul>
+      </div>
+
+      <div class="cartao-portal hero-card-mot" data-reveal>
+        <div class="cp-topo"><span class="cp-ex">Exemplo ilustrativo</span><span class="cp-tit">Frete perto de você</span></div>
+        <p class="cp-bom"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> BOM — frete que dá lucro</p>
+        <ul class="cp-calc">
+          <li><span>Diesel</span><b>calculado ✓</b></li>
+          <li><span>Pedágio</span><b>calculado ✓</b></li>
+          <li><span>Piso mínimo da ANTT</span><b>acima do piso ✓</b></li>
+          <li><span>Empresa</span><b>CNPJ conferido ✓</b></li>
+        </ul>
+        <span class="cp-btn">Tenho interesse</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="faixa-conf" aria-label="Como a {{NOME}} protege você">
+  <div class="wrap">
+    <ul>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-filecheck"/></svg><span>CNPJ conferido na Receita</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Motorista com CNH e ANTT conferidos</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Senha do frete contra golpe</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><span>Piso ANTT calculado</span></li>
+    </ul>
+  </div>
+</section>

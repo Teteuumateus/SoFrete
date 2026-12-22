@@ -1,0 +1,20 @@
+{
+  "site": { "url": "https://sofrete.com.br" },
+  "empresa": {
+    "razao": "Sofrete Internet e Serviços Ltda.",
+    "cnpj": "70.087.700/0001-40"
+  },
+  "url": {
+    "cadastroEmpresa": "https://app.sofrete.com.br/empresa/cadastro?origem=site",
+    "entrarEmpresa": "https://app.sofrete.com.br/empresa/entrar",
+    "app": "https://app.sofrete.com.br/?origem=site",
+    "privacidade": "https://app.sofrete.com.br/privacidade",
+    "termos": "https://app.sofrete.com.br/termos"
+  },
+  "contato": { "email": "", "telefone": "", "whatsapp": "" },
+  "prova": { "n1": "0", "l1": "empresas cadastradas", "n2": "0", "l2": "motoristas conferidos", "n3": "0", "l3": "fretes publicados", "n4": "0", "l4": "cidades atendidas" },
+  "depoimento": { "texto": "", "nome": "", "cargo": "", "cidade": "" },
+  "equipe": { "nome1": "", "cargo1": "" },
+  "aviso": { "texto": "" },
+  "redes": { "instagram": "", "linkedin": "" }
+}

@@ -1,0 +1,44 @@
+<header class="topo" id="topo">
+  <div class="wrap topo-in">
+    <a class="brand" href="/" aria-label="{{NOME}} — página inicial">
+      <img class="logo-e" src="/marca/sofrete-simbolo.png" width="65" height="40" alt=""><img class="logo-c" src="/marca/sofrete-simbolo-claro.png" width="65" height="40" alt="">
+      <span class="brand-nome">{{M}}</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/#empresas">Para empresas</a>
+      <a href="/#motoristas">Para motoristas</a>
+      <a href="/#seguranca">Segurança</a>
+      <a href="/#sobre">Sobre nós</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <div class="topo-acoes">
+      <details class="entrar">
+        <summary>Entrar <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="entrar-lista">
+          <a href="{{url.entrarEmpresa}}">Portal da empresa</a>
+          <a href="{{url.app}}">App do motorista</a>
+        </div>
+      </details>
+      <a class="btn btn-lim btn-sm" href="{{url.cadastroEmpresa}}" data-evento="cta-publicar-topo"><span>Publicar <span class="so-pc">meu </span>frete</span></a>
+      <button class="tema-btn" type="button" aria-pressed="false" aria-label="Mudar para o tema claro" data-evento="tema"><svg class="ic i-lua" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic i-sol" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-m"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+<div class="menu-m" id="menu-m" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap">
+    <button class="menu-fechar" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Fechar</span></button>
+    <nav aria-label="Menu do celular">
+      <a href="/#empresas">Para empresas</a>
+      <a href="/#motoristas">Para motoristas</a>
+      <a href="/#seguranca">Segurança</a>
+      <a href="/#sobre">Sobre nós</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <div class="menu-botoes">
+      <a class="btn btn-lim btn-gr" href="{{url.cadastroEmpresa}}">Sou empresa</a>
+      <a class="btn btn-ctn btn-gr" href="{{url.app}}">Sou motorista</a>
+      <a class="menu-entrar" href="{{url.entrarEmpresa}}">Entrar no portal da empresa</a>
+    </div>
+  </div>
+</div>

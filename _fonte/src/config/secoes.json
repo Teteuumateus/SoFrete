@@ -1,0 +1,8 @@
+{
+  "provaSocial": { "numeros": false, "depoimentos": false, "logosClientes": false },
+  "contato": { "email": false, "telefone": false, "whatsapp": false, "formulario": false },
+  "sobre": { "equipe": false },
+  "seguranca": { "denuncia": false },
+  "rodape": { "redesSociais": false },
+  "aviso": { "faixaTopo": false }
+}

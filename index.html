@@ -1,29 +1,527 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A Sofrete conecta empresas e motoristas para simplificar a busca por fretes e a gestão da sua operação."
-    />
-    <meta name="theme-color" content="#090a09" />
-    <title>Sofrete — Logística em movimento</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-    <script defer src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-    <script defer src="app.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <div id="root">
-      <noscript>Ative o JavaScript para visualizar o site da Sofrete.</noscript>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SÓFRETE — Frete seguro com motoristas conferidos e empresas validadas</title>
+<meta name="description" content="Publique seu frete e escolha entre motoristas conferidos, classificados e perto da carga. Motorista: fretes de empresas conferidas, classificadas e validadas, com cálculo de lucro e piso da ANTT.">
+<meta name="robots" content="index,follow">
+<meta name="base-path" content="/SoFrete">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://sofrete.com.br/">
+<link rel="icon" type="image/png" href="/SoFrete/marca/sofrete-simbolo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="SÓFRETE">
+<meta property="og:title" content="SÓFRETE — Frete seguro com motoristas conferidos e empresas validadas">
+<meta property="og:description" content="Publique seu frete e escolha entre motoristas conferidos, classificados e perto da carga. Motorista: fretes de empresas conferidas, classificadas e validadas, com cálculo de lucro e piso da ANTT.">
+<meta property="og:url" content="https://sofrete.com.br/">
+
+<link rel="preload" href="/SoFrete/fontes/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/SoFrete/fontes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/SoFrete/css/site.css">
+<script src="/SoFrete/js/pre.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como a SÓFRETE confere os motoristas?","acceptedAnswer":{"@type":"Answer","text":"Todo motorista tem a CNH e o registro na ANTT conferidos (nível Bronze). Quem manda também selfie, comprovante de endereço e chave PIX chega ao Prata. Quem já fez frete pela SÓFRETE e entregou chega ao Ouro."}},{"@type":"Question","name":"O que é a senha do frete?","acceptedAnswer":{"@type":"Answer","text":"É uma senha de 4 dígitos, criada para cada frete. A empresa diz a senha ao motorista na ligação. Só o motorista certo a conhece, então os dois sabem que estão falando com a pessoa certa."}},{"@type":"Question","name":"A SÓFRETE avisa se o frete está abaixo do piso da ANTT?","acceptedAnswer":{"@type":"Answer","text":"Sim. Na hora de publicar, a SÓFRETE mostra o piso mínimo da ANTT para a rota e a quantidade de eixos, inclusive para carga perigosa, e avisa quando o valor está abaixo. A decisão sobre o valor continua sendo sua."}},{"@type":"Question","name":"O que são os caminhões vazios?","acceptedAnswer":{"@type":"Answer","text":"É o “Tô vazio”: o motorista avisa onde está com o caminhão vazio e para onde quer ir. A empresa cadastrada vê quem está disponível perto da carga, mesmo antes de publicar o frete."}},{"@type":"Question","name":"Preciso instalar algum programa?","acceptedAnswer":{"@type":"Answer","text":"Não. A empresa usa o portal direto pelo navegador, no computador ou no celular."}},{"@type":"Question","name":"Como sei que a empresa é séria?","acceptedAnswer":{"@type":"Answer","text":"Toda empresa tem o CNPJ conferido na Receita Federal e passa por aprovação manual antes de publicar fretes. Na SÓFRETE, as empresas são conferidas, classificadas e validadas. Além disso, a senha do frete mostra se quem ligou é mesmo a empresa do frete. A SÓFRETE não intermedeia o pagamento, então combine tudo com atenção."}},{"@type":"Question","name":"Quais documentos preciso mandar e por quê?","acceptedAnswer":{"@type":"Answer","text":"Os documentos são pedidos só quando precisam, um de cada vez. Começa pela CNH e pelo registro na ANTT. Selfie, comprovante de endereço e chave PIX sobem o seu nível e ajudam as empresas a confiar em você."}},{"@type":"Question","name":"Meus dados ficam protegidos?","acceptedAnswer":{"@type":"Answer","text":"Sim. Seguimos a LGPD. O seu telefone só é liberado para a empresa quando ela decide ligar para você."}},{"@type":"Question","name":"O que é o “Tô vazio”?","acceptedAnswer":{"@type":"Answer","text":"É um aviso rápido: você diz onde está com o caminhão vazio e para onde quer ir. As empresas cadastradas veem o seu caminhão disponível e podem chamar você."}}]}</script>
+
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-filecheck" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6M2 9h20"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-phone2" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+
+<header class="topo" id="topo">
+  <div class="wrap topo-in">
+    <a class="brand" href="/SoFrete/" aria-label="SÓFRETE — página inicial">
+      <img class="logo-e" src="/SoFrete/marca/sofrete-simbolo.png" width="65" height="40" alt=""><img class="logo-c" src="/SoFrete/marca/sofrete-simbolo-claro.png" width="65" height="40" alt="">
+      <span class="brand-nome"><span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/SoFrete/#empresas">Para empresas</a>
+      <a href="/SoFrete/#motoristas">Para motoristas</a>
+      <a href="/SoFrete/#seguranca">Segurança</a>
+      <a href="/SoFrete/#sobre">Sobre nós</a>
+      <a href="/SoFrete/#contato">Contato</a>
+    </nav>
+    <div class="topo-acoes">
+      <details class="entrar">
+        <summary>Entrar <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="entrar-lista">
+          <a href="https://app.sofrete.com.br/empresa/entrar">Portal da empresa</a>
+          <a href="https://app.sofrete.com.br/?origem=site">App do motorista</a>
+        </div>
+      </details>
+      <a class="btn btn-lim btn-sm" href="https://app.sofrete.com.br/empresa/cadastro?origem=site" data-evento="cta-publicar-topo"><span>Publicar <span class="so-pc">meu </span>frete</span></a>
+      <button class="tema-btn" type="button" aria-pressed="false" aria-label="Mudar para o tema claro" data-evento="tema"><svg class="ic i-lua" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic i-sol" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-m"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     </div>
-  </body>
+  </div>
+</header>
+<div class="menu-m" id="menu-m" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap">
+    <button class="menu-fechar" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Fechar</span></button>
+    <nav aria-label="Menu do celular">
+      <a href="/SoFrete/#empresas">Para empresas</a>
+      <a href="/SoFrete/#motoristas">Para motoristas</a>
+      <a href="/SoFrete/#seguranca">Segurança</a>
+      <a href="/SoFrete/#sobre">Sobre nós</a>
+      <a href="/SoFrete/#contato">Contato</a>
+    </nav>
+    <div class="menu-botoes">
+      <a class="btn btn-lim btn-gr" href="https://app.sofrete.com.br/empresa/cadastro?origem=site">Sou empresa</a>
+      <a class="btn btn-ctn btn-gr" href="https://app.sofrete.com.br/?origem=site">Sou motorista</a>
+      <a class="menu-entrar" href="https://app.sofrete.com.br/empresa/entrar">Entrar no portal da empresa</a>
+    </div>
+  </div>
+</div>
+
+<main id="conteudo">
+<section class="hero escuro" aria-label="Apresentação">
+  <svg class="hero-estrada" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path d="M-40 520 C 260 420, 420 560, 700 430 S 1180 300, 1500 360" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>
+    <path d="M-40 560 C 260 460, 420 600, 700 470 S 1180 340, 1500 400" fill="none" stroke="currentColor" stroke-width="2" opacity=".2"/>
+    <path d="M-40 540 C 260 440, 420 580, 700 450 S 1180 320, 1500 380" fill="none" stroke="var(--limao)" stroke-width="3" stroke-dasharray="22 20" class="faixa-anim" opacity=".55"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="seletor" role="tablist" aria-label="Escolha quem você é">
+        <button type="button" role="tab" id="tab-emp" aria-selected="true" aria-controls="hero-emp" data-para="empresa" data-evento="hero-sou-empresa">Sou empresa</button>
+        <button type="button" role="tab" id="tab-mot" aria-selected="false" aria-controls="hero-mot" data-para="motorista" data-evento="hero-sou-motorista" tabindex="-1">Sou motorista</button>
+      </div>
+
+      <div class="hero-pane hero-emp" id="hero-emp" role="tabpanel" aria-labelledby="tab-emp">
+        <h1>Sua carga com quem você pode <span class="dest">confiar.</span></h1>
+        <p class="lead">Publique seu frete e escolha entre motoristas conferidos, classificados e perto da sua carga.</p>
+        <div class="botoes">
+          <a class="btn btn-lim btn-gr" href="https://app.sofrete.com.br/empresa/cadastro?origem=site" data-evento="hero-publicar">Publicar meu frete <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ctn btn-gr" href="#como-funciona" data-evento="hero-como-funciona">Ver como funciona</a>
+        </div>
+      </div>
+
+      <div class="hero-pane hero-mot" id="hero-mot" role="tabpanel" aria-labelledby="tab-mot">
+        <h1>Frete de empresa validada, que <span class="dest">dá lucro.</span></h1>
+        <p class="lead">Ache fretes perto de você, de empresas conferidas, classificadas e validadas, e saiba antes se a viagem compensa.</p>
+        <div class="botoes">
+          <a class="btn btn-lim btn-gr" href="https://app.sofrete.com.br/?origem=site" data-evento="hero-motorista-comecar">Começar agora <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-vis" aria-hidden="false">
+      <svg class="mapa" viewBox="0 0 400 400" role="img" aria-label="Mapa do Brasil com uma rota de frete entre o Mato Grosso e o porto de Santos">
+        <path class="mapa-br" d="M138 2 L224 13 L240 40 L255 65 L295 80 L330 85 L360 95 L390 110 L391 135 L370 165 L350 195 L350 235 L335 265 L320 285 L290 292 L255 315 L253 340 L235 365 L206 392 L164 357 L183 337 L202 327 L194 310 L185 295 L162 277 L160 255 L165 235 L156 218 L138 217 L125 195 L90 173 L53 165 L32 165 L11 150 L1 130 L8 100 L40 97 L41 75 L40 57 L70 40 L90 43 L100 15 Z"/>
+        <path class="rota-bg" d="M183 180 C 200 240, 250 250, 277 294"/>
+        <path class="rota" d="M183 180 C 200 240, 250 250, 277 294"/>
+        <circle class="pt" cx="183" cy="180" r="7"/><circle class="pt" cx="277" cy="294" r="7"/>
+        <circle class="pt-pulso" cx="183" cy="180" r="7"/>
+        <text x="132" y="170" class="rot">Origem</text><text x="289" y="312" class="rot">Destino</text>
+      </svg>
+
+      <div class="cartao-portal hero-card-emp" data-reveal>
+        <div class="cp-topo"><span class="cp-ex">Exemplo ilustrativo</span><span class="cp-tit">Soja · Origem MT → Destino SP</span></div>
+        <p class="cp-num"><strong>3</strong> motoristas interessados</p>
+        <ul class="cp-lista">
+          <li><span class="av">C</span><div><b>Carlos M.</b><small>Caminhão 6 eixos · graneleiro · 12 km da origem</small><span class="marcas"><i>CNH válida ✓</i><i>CPF conferido ✓</i></span></div><span class="nivel n-ouro">Ouro</span></li>
+          <li><span class="av">R</span><div><b>Rogério A.</b><small>Caminhão 6 eixos · graneleiro · 40 km da origem</small><span class="marcas"><i>CNH válida ✓</i><i>RNTRC ativo ✓</i></span></div><span class="nivel n-prata">Prata</span></li>
+          <li><span class="av">E</span><div><b>Eduardo S.</b><small>Caminhão 5 eixos · graneleiro · 95 km da origem</small><span class="marcas"><i>CNH válida ✓</i></span></div><span class="nivel n-bronze">Bronze</span></li>
+        </ul>
+      </div>
+
+      <div class="cartao-portal hero-card-mot" data-reveal>
+        <div class="cp-topo"><span class="cp-ex">Exemplo ilustrativo</span><span class="cp-tit">Frete perto de você</span></div>
+        <p class="cp-bom"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> BOM — frete que dá lucro</p>
+        <ul class="cp-calc">
+          <li><span>Diesel</span><b>calculado ✓</b></li>
+          <li><span>Pedágio</span><b>calculado ✓</b></li>
+          <li><span>Piso mínimo da ANTT</span><b>acima do piso ✓</b></li>
+          <li><span>Empresa</span><b>CNPJ conferido ✓</b></li>
+        </ul>
+        <span class="cp-btn">Tenho interesse</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="faixa-conf" aria-label="Como a SÓFRETE protege você">
+  <div class="wrap">
+    <ul>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-filecheck"/></svg><span>CNPJ conferido na Receita</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Motorista com CNH e ANTT conferidos</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Senha do frete contra golpe</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><span>Piso ANTT calculado</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec claro" id="empresas" aria-labelledby="emp-t">
+  <div class="wrap">
+    <header class="sec-cab" data-reveal>
+      <p class="kicker">Para empresas</p>
+      <h2 id="emp-t">Segurança para escolher quem leva a sua carga.</h2>
+      <p class="sub">A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> confere o motorista antes de ele chegar até você, ajuda a achar caminhões perto da carga e deixa o valor do frete em dia com a ANTT.</p>
+    </header>
+
+    <div class="bloco" data-reveal>
+      <div class="bloco-txt">
+        <h3><span class="num">A</span> Motorista conferido e classificado</h3>
+        <p>Cada motorista tem um nível. Quanto mais documentos conferidos e fretes entregues, mais alto o nível.</p>
+        <ul class="niveis">
+          <li><span class="medalha m-bronze"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></span><div><b>Bronze</b><span>CNH e registro na ANTT conferidos.</span></div></li>
+          <li><span class="medalha m-prata"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></span><div><b>Prata</b><span>Selfie, comprovante de endereço e chave PIX.</span></div></li>
+          <li><span class="medalha m-ouro"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></span><div><b>Ouro</b><span>Já fez frete pela <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> e entregou.</span></div></li>
+        </ul>
+        <p class="nota">O telefone do motorista só aparece quando você decide ligar.</p>
+      </div>
+      <div class="bloco-vis">
+        <div class="cartao-motorista">
+          <span class="cp-ex">Exemplo ilustrativo</span>
+          <div class="cm-topo"><span class="av av-g">M</span><div><b>Marcos T.</b><small>Caminhão 6 eixos · graneleiro</small></div><span class="nivel n-prata">Prata</span></div>
+          <ul class="marcas marcas-col">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> CNH válida</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> CPF conferido</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> RNTRC ativo <small>(registro do transportador na ANTT)</small></li>
+          </ul>
+          <p class="cm-dist"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> 18 km até a origem da carga</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="bloco-t" data-reveal><span class="num">B</span> Inteligência na busca de motoristas</h3>
+    <div class="grade4">
+      <article class="card" data-reveal><svg class="ic ic-g" aria-hidden="true"><use href="#i-users"/></svg><h4>Interessados na ordem certa</h4><p>Chegam ordenados por nível e pela distância até a origem, com caminhão, eixos e carroceria.</p></article>
+      <article class="card" data-reveal><svg class="ic ic-g" aria-hidden="true"><use href="#i-truck"/></svg><h4>Caminhões vazios perto da carga</h4><p>No “Tô vazio”, o motorista avisa onde está e para onde quer ir. Você vê quem está disponível, até para um frete que ainda não publicou.</p></article>
+      <article class="card" data-reveal><svg class="ic ic-g" aria-hidden="true"><use href="#i-sparkles"/></svg><h4>Anúncio montado pela IA</h4><p>Cole o texto que você já manda no grupo. A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> preenche rota, veículo, carroceria e valor, e você confere antes de publicar.</p></article>
+      <article class="card" data-reveal><svg class="ic ic-g" aria-hidden="true"><use href="#i-ruler"/></svg><h4>Distância automática</h4><p>A distância da rota e até a origem é calculada para você, sem planilha.</p></article>
+    </div>
+
+    <div class="bloco bloco-inv" data-reveal>
+      <div class="bloco-txt">
+        <h3><span class="num">C</span> Em dia com a ANTT</h3>
+        <p>A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> mostra o piso mínimo da ANTT na hora de publicar, inclusive para carga perigosa, e avisa quando o valor está abaixo.</p>
+        <p class="nota">Você decide o valor. A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> só mostra o piso e avisa.</p>
+      </div>
+      <div class="bloco-vis">
+        <div class="aviso-antt">
+          <span class="cp-ex">Exemplo ilustrativo</span>
+          <p class="aa-t"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> Valor abaixo do piso mínimo da ANTT</p>
+          <p>Para esta rota e a quantidade de eixos informada, o valor está abaixo do piso. Confira antes de publicar.</p>        </div>
+      </div>
+    </div>
+
+    <div class="bloco-d" data-reveal>
+      <h3><span class="num">D</span> Você no controle</h3>
+      <p>Um painel com todos os seus fretes, os interessados e o andamento de cada um.</p>
+      <ol class="fases">
+        <li><span>1</span>Publicado</li>
+        <li><span>2</span>Com interessados</li>
+        <li><span>3</span>Fechado</li>
+        <li><span>4</span>Carregado</li>
+        <li><span>5</span>Entregue</li>
+      </ol>
+    </div>
+
+    <div class="sec-cta" data-reveal>
+      <a class="btn btn-asf btn-gr" href="https://app.sofrete.com.br/empresa/cadastro?origem=site" data-evento="empresas-cadastrar">Cadastrar minha empresa <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec escuro" id="motoristas" aria-labelledby="mot-t">
+  <div class="wrap mot-grade">
+    <div>
+      <header class="sec-cab sec-cab-e" data-reveal>
+        <p class="kicker">Para motoristas</p>
+        <h2 id="mot-t">Fretes de empresas conferidas, classificadas e validadas, na palma da mão.</h2>
+      </header>
+      <div class="grade2">
+        <article class="card card-e" data-reveal><svg class="ic ic-l" aria-hidden="true"><use href="#i-building"/></svg><h3>Empresas conferidas</h3><p>O CNPJ é conferido na Receita Federal. Cada empresa é classificada e validada pela <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> antes de publicar.</p></article>
+        <article class="card card-e" data-reveal><svg class="ic ic-l" aria-hidden="true"><use href="#i-pin"/></svg><h3>Fretes perto de você</h3><p>Veja só o que é compatível com o seu caminhão e fica perto de onde você está.</p></article>
+        <article class="card card-e" data-reveal><svg class="ic ic-l" aria-hidden="true"><use href="#i-calc"/></svg><h3>Calcula se dá lucro</h3><p>Diesel, pedágio, custo real e piso da ANTT, antes de você aceitar a viagem.</p></article>
+        <article class="card card-e" data-reveal><svg class="ic ic-l" aria-hidden="true"><use href="#i-truck"/></svg><h3>“Tô vazio”</h3><p>Avise onde você está e para onde quer ir. As empresas cadastradas veem o seu caminhão disponível.</p></article>
+      </div>
+      <div class="sec-cta sec-cta-e" data-reveal>
+        <a class="btn btn-lim btn-gr" href="https://app.sofrete.com.br/?origem=site" data-evento="motoristas-comecar">Começar agora <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="nota-e">É só entrar no app. O seu número de celular já é o seu cadastro.</p>
+      </div>
+    </div>
+    <div class="celular-wrap" data-reveal>
+      <div class="celular" role="img" aria-label="Tela do app mostrando um frete avaliado como bom, que dá lucro">
+        <div class="cel-topo"><span></span></div>
+        <div class="cel-tela">
+          <span class="cp-ex">Exemplo ilustrativo</span>
+          <p class="cel-bom"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> BOM</p>
+          <p class="cel-sub">Frete que dá lucro</p>
+          <ul class="cp-calc">
+            <li><span>Diesel</span><b>calculado</b></li>
+            <li><span>Pedágio</span><b>calculado</b></li>
+            <li><span>Piso da ANTT</span><b>acima ✓</b></li>
+          </ul>
+          <p class="cel-emp"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Empresa com CNPJ conferido</p>
+          <span class="cp-btn">Tenho interesse</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="video-mot video-mot-sec" data-reveal>
+      <p class="kicker">Conheça a plataforma</p>
+      <h3>Veja a <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> em ação.</h3>
+      <div class="filme-capa" data-video-lazy></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="sec claro-2" id="como-funciona" aria-labelledby="como-t">
+  <div class="wrap">
+    <header class="sec-cab" data-reveal>
+      <p class="kicker">Como funciona</p>
+      <h2 id="como-t">Do cadastro ao frete fechado, em 4 passos.</h2>
+    </header>
+    <div class="abas" role="tablist" aria-label="Como funciona para quem?">
+      <button type="button" role="tab" id="ab-emp" aria-selected="true" aria-controls="pn-emp" data-evento="como-aba-empresa">Sou empresa</button>
+      <button type="button" role="tab" id="ab-mot" aria-selected="false" aria-controls="pn-mot" tabindex="-1" data-evento="como-aba-motorista">Sou motorista</button>
+    </div>
+
+    <div class="painel" id="pn-emp" role="tabpanel" aria-labelledby="ab-emp" tabindex="0">
+      <ol class="passos">
+        <li><span class="p-num">1</span><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><h3>Cadastre a empresa</h3><p>O CNPJ é conferido na Receita Federal.</p></li>
+        <li><span class="p-num">2</span><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><h3>Publique o frete</h3><p>Cole o texto; a <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> monta o anúncio e mostra o piso da ANTT.</p></li>
+        <li><span class="p-num">3</span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><h3>Receba interessados</h3><p>Veja motoristas conferidos ou os caminhões vazios perto da carga.</p></li>
+        <li><span class="p-num">4</span><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><h3>Ligue com a senha</h3><p>Diga a senha do frete na ligação e feche.</p></li>
+      </ol>
+      <p class="painel-cta"><a class="btn btn-asf" href="https://app.sofrete.com.br/empresa/cadastro?origem=site" data-evento="como-empresa-cta">Cadastrar minha empresa</a></p>
+    </div>
+
+    <div class="painel" id="pn-mot" role="tabpanel" aria-labelledby="ab-mot" tabindex="0" hidden>
+      <ol class="passos">
+        <li><span class="p-num">1</span><svg class="ic" aria-hidden="true"><use href="#i-phone2"/></svg><h3>Entre no app</h3><p>Entre no app da <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span>. De lá você também segue pelo WhatsApp.</p></li>
+        <li><span class="p-num">2</span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h3>Busque ou avise</h3><p>Ache fretes perto de você ou avise que está vazio.</p></li>
+        <li><span class="p-num">3</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><h3>Tenho interesse</h3><p>Um toque, com CNH e ANTT conferidas.</p></li>
+        <li><span class="p-num">4</span><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><h3>Confira a senha</h3><p>Atenda a empresa que disser a senha certa.</p></li>
+      </ol>
+
+      <div class="video-mot" data-video-mot>
+        <p class="kicker">Conheça a plataforma</p>
+        <h3>Veja a <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> em ação.</h3>
+        <div class="filme-capa" data-video-mot-box></div>
+      </div>
+
+      <p class="painel-cta"><a class="btn btn-asf" href="https://app.sofrete.com.br/?origem=site" data-evento="como-motorista-cta">Começar agora</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec escuro-2" id="seguranca" aria-labelledby="seg-t">
+  <div class="wrap">
+    <header class="sec-cab sec-cab-e" data-reveal>
+      <p class="kicker">Segurança em primeiro lugar</p>
+      <h2 id="seg-t">Contra o golpe do falso frete, a <span class="dest">senha certa.</span></h2>
+      <p class="sub sub-e">Cada frete tem uma senha de 4 dígitos. Só o motorista certo e a empresa certa a conhecem.</p>
+    </header>
+    <ol class="senha-passos">
+      <li data-reveal><span class="p-num p-num-l">1</span><svg class="ic ic-l" aria-hidden="true"><use href="#i-phone"/></svg><h3>A empresa decide ligar</h3><p>O telefone do motorista só aparece quando a empresa escolhe falar com ele.</p></li>
+      <li data-reveal><span class="p-num p-num-l">2</span><svg class="ic ic-l" aria-hidden="true"><use href="#i-key"/></svg><h3>O motorista recebe a senha</h3><p>A senha do frete chega ao motorista pelo WhatsApp, com 4 dígitos.</p></li>
+      <li data-reveal><span class="p-num p-num-l">3</span><svg class="ic ic-l" aria-hidden="true"><use href="#i-shield"/></svg><h3>Na ligação, a empresa diz a senha</h3><p>Se a senha bate, os dois sabem que é verdadeiro. Se não bate, é sinal de alerta.</p></li>
+    </ol>
+    <ul class="lista-ok" data-reveal>
+      <li><svg class="ic ic-l" aria-hidden="true"><use href="#i-check"/></svg>Telefone só liberado quando a empresa decide ligar</li>
+      <li><svg class="ic ic-l" aria-hidden="true"><use href="#i-check"/></svg>Empresa com CNPJ conferido na Receita Federal</li>
+      <li><svg class="ic ic-l" aria-hidden="true"><use href="#i-check"/></svg>Motorista com documentos conferidos</li>
+      <li><svg class="ic ic-l" aria-hidden="true"><use href="#i-check"/></svg>Dados pessoais protegidos (LGPD)</li>
+    </ul>
+    <p class="sec-cta sec-cta-e" data-reveal><a class="btn btn-ctn btn-gr" href="/SoFrete/seguranca/" data-evento="seguranca-dicas">Dicas de segurança <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="sec claro" id="sobre" aria-labelledby="sob-t">
+  <div class="wrap estreito">
+    <header class="sec-cab" data-reveal>
+      <p class="kicker">Sobre nós</p>
+      <h2 id="sob-t">Tirar o frete rodoviário do improviso.</h2>
+    </header>
+    <div class="texto-longo" data-reveal>
+      <p>A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> nasceu para tirar o frete rodoviário do improviso. Somos uma plataforma brasileira que aproxima empresas que precisam mover cargas e motoristas que vivem da estrada, com conferência dos dois lados, cálculo justo e tecnologia simples, que funciona no WhatsApp.</p>
+      <p>Sediada em Barueri (SP), a Sofrete Internet e Serviços Ltda. foi criada em 2026 por pessoas que conhecem a estrada e a tecnologia.</p>
+    </div>
+    
+  </div>
+</section>
+<section class="sec claro-2" id="mvv" aria-labelledby="mvv-t">
+  <div class="wrap">
+    <header class="sec-cab" data-reveal>
+      <p class="kicker">No que acreditamos</p>
+      <h2 id="mvv-t">Missão, visão e valores.</h2>
+    </header>
+    <div class="mvv-grade">
+      <article class="card card-mvv" data-reveal>
+        <svg class="ic ic-g ic-gg" aria-hidden="true"><use href="#i-target"/></svg>
+        <h3>Missão</h3>
+        <p>Conectar empresas e motoristas com segurança, transparência e frete justo, para que toda carga chegue ao destino e toda viagem valha a pena.</p>
+      </article>
+      <article class="card card-mvv" data-reveal>
+        <svg class="ic ic-g ic-gg" aria-hidden="true"><use href="#i-eye"/></svg>
+        <h3>Visão</h3>
+        <p>Ser a plataforma de frete rodoviário mais confiável do Brasil, reconhecida por empresas e motoristas como o lugar onde se fecha frete com segurança.</p>
+      </article>
+      <article class="card card-mvv" data-reveal>
+        <svg class="ic ic-g ic-gg" aria-hidden="true"><use href="#i-gem"/></svg>
+        <h3>Valores</h3>
+        <ol class="valores">
+          <li><b>Confiança se confere.</b> Nada de “acho que é sério”: conferimos documento, CNPJ e histórico.</li>
+          <li><b>Frete justo.</b> Respeito ao piso da ANTT e ao custo real de quem roda.</li>
+          <li><b>Segurança dos dois lados.</b> A proteção da carga e a do motorista andam juntas.</li>
+          <li><b>Simples de usar.</b> Tecnologia que cabe no WhatsApp e na rotina da estrada.</li>
+          <li><b>Transparência.</b> Regras claras, dados protegidos e nada escondido.</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<section class="sec escuro" id="filme" aria-labelledby="fil-t">
+  <div class="wrap estreito">
+    <header class="sec-cab sec-cab-e" data-reveal>
+      <p class="kicker">O filme</p>
+      <h2 id="fil-t">Conheça a <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span></h2>
+    </header>
+    <div class="filme" data-filme data-reveal>
+      <div class="filme-capa" data-filme-capa>
+        <button class="filme-play" type="button" aria-label="Assistir ao filme Conheça a SÓFRETE" data-evento="filme-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec claro" id="duvidas" aria-labelledby="faq-t">
+  <div class="wrap estreito">
+    <header class="sec-cab" data-reveal>
+      <p class="kicker">Perguntas frequentes</p>
+      <h2 id="faq-t">Tire suas dúvidas.</h2>
+    </header>
+    <h3 class="faq-grupo">Para empresas</h3>
+    <div class="faq">
+      <details class="faq-item"><summary><span>Como a <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> confere os motoristas?</span></summary><div class="faq-r"><p>Todo motorista tem a CNH e o registro na ANTT conferidos (nível Bronze). Quem manda também selfie, comprovante de endereço e chave PIX chega ao Prata. Quem já fez frete pela <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> e entregou chega ao Ouro.</p></div></details>
+      <details class="faq-item"><summary><span>O que é a senha do frete?</span></summary><div class="faq-r"><p>É uma senha de 4 dígitos, criada para cada frete. A empresa diz a senha ao motorista na ligação. Só o motorista certo a conhece, então os dois sabem que estão falando com a pessoa certa.</p></div></details>
+      <details class="faq-item"><summary><span>A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> avisa se o frete está abaixo do piso da ANTT?</span></summary><div class="faq-r"><p>Sim. Na hora de publicar, a <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> mostra o piso mínimo da ANTT para a rota e a quantidade de eixos, inclusive para carga perigosa, e avisa quando o valor está abaixo. A decisão sobre o valor continua sendo sua.</p></div></details>
+      <details class="faq-item"><summary><span>O que são os caminhões vazios?</span></summary><div class="faq-r"><p>É o “Tô vazio”: o motorista avisa onde está com o caminhão vazio e para onde quer ir. A empresa cadastrada vê quem está disponível perto da carga, mesmo antes de publicar o frete.</p></div></details>
+      <details class="faq-item"><summary><span>Preciso instalar algum programa?</span></summary><div class="faq-r"><p>Não. A empresa usa o portal direto pelo navegador, no computador ou no celular.</p></div></details>
+    </div>
+    <h3 class="faq-grupo">Para motoristas</h3>
+    <div class="faq">
+      <details class="faq-item"><summary><span>Como sei que a empresa é séria?</span></summary><div class="faq-r"><p>Toda empresa tem o CNPJ conferido na Receita Federal e passa por aprovação manual antes de publicar fretes. Na <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span>, as empresas são conferidas, classificadas e validadas. Além disso, a senha do frete mostra se quem ligou é mesmo a empresa do frete. A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> não intermedeia o pagamento, então combine tudo com atenção.</p></div></details>
+      <details class="faq-item"><summary><span>Quais documentos preciso mandar e por quê?</span></summary><div class="faq-r"><p>Os documentos são pedidos só quando precisam, um de cada vez. Começa pela CNH e pelo registro na ANTT. Selfie, comprovante de endereço e chave PIX sobem o seu nível e ajudam as empresas a confiar em você.</p></div></details>
+      <details class="faq-item"><summary><span>Meus dados ficam protegidos?</span></summary><div class="faq-r"><p>Sim. Seguimos a LGPD. O seu telefone só é liberado para a empresa quando ela decide ligar para você.</p></div></details>
+      <details class="faq-item"><summary><span>O que é o “Tô vazio”?</span></summary><div class="faq-r"><p>É um aviso rápido: você diz onde está com o caminhão vazio e para onde quer ir. As empresas cadastradas veem o seu caminhão disponível e podem chamar você.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec escuro" id="contato" aria-labelledby="con-t">
+  <div class="wrap">
+    <header class="sec-cab sec-cab-e" data-reveal>
+      <p class="kicker">Contato</p>
+      <h2 id="con-t">Vamos começar?</h2>
+      <p class="sub sub-e">Escolha o seu caminho. O cadastro é feito direto na plataforma.</p>
+    </header>
+    <div class="con-grade">
+      <div class="con-caminhos" data-reveal>
+        <a class="con-card" href="https://app.sofrete.com.br/empresa/cadastro?origem=site" data-evento="contato-empresa"><svg class="ic ic-l" aria-hidden="true"><use href="#i-building"/></svg><div><b>Sou empresa</b><span>Cadastrar minha empresa e publicar frete</span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="con-card" href="https://app.sofrete.com.br/?origem=site" data-evento="contato-motorista"><svg class="ic ic-l" aria-hidden="true"><use href="#i-truck"/></svg><div><b>Sou motorista</b><span>Acessar o app</span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="con-dados" data-reveal>
+        <h3>Dados da empresa</h3>
+        <dl>
+          <dt>Razão social</dt><dd>Sofrete Internet e Serviços Ltda.</dd>
+          <dt>CNPJ</dt><dd>70.087.700/0001-40</dd>
+        </dl>
+        
+        
+        
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+</main>
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a class="brand" href="/SoFrete/" aria-label="SÓFRETE — página inicial">
+          <img class="logo-e" src="/SoFrete/marca/sofrete-simbolo.png" width="78" height="48" alt=""><img class="logo-c" src="/SoFrete/marca/sofrete-simbolo-claro.png" width="78" height="48" alt="">
+          <span class="brand-nome"><span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span></span>
+        </a>
+        <p>Plataforma brasileira de fretes rodoviários, com empresas e motoristas conferidos.</p>
+      </div>
+      <nav aria-label="Seções">
+        <h2>O site</h2>
+        <a href="/SoFrete/#empresas">Para empresas</a>
+        <a href="/SoFrete/#motoristas">Para motoristas</a>
+        <a href="/SoFrete/#como-funciona">Como funciona</a>
+        <a href="/SoFrete/seguranca/">Dicas de segurança</a>
+        <a href="/SoFrete/sobre/">Sobre nós</a>
+        <a href="/SoFrete/contato/">Contato</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="https://app.sofrete.com.br/termos">Termos de Uso</a>
+        <a href="https://app.sofrete.com.br/privacidade">Política de Privacidade</a>
+        
+      </nav>
+      <div>
+        <h2>Acesso</h2>
+        <a href="https://app.sofrete.com.br/empresa/cadastro?origem=site">Cadastrar minha empresa</a>
+        <a href="https://app.sofrete.com.br/empresa/entrar">Portal da empresa</a>
+        <a href="https://app.sofrete.com.br/?origem=site">App do motorista</a>
+      </div>
+    </div>
+    <div class="rodape-legal">
+      <p>Sofrete Internet e Serviços Ltda. · CNPJ 70.087.700/0001-40</p>
+      <p>A <span class="marca" role="img" aria-label="SÓFRETE"><span aria-hidden="true"><b>S</b>Ó<b>F</b>RETE</span></span> é uma plataforma de intermediação de fretes; não é transportadora.</p>
+      <p>© 2026 Sofrete Internet e Serviços Ltda.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/SoFrete/js/site.js" defer></script>
+</body>
 </html>

@@ -1,0 +1,24 @@
+<!--if:provaSocial.numeros-->
+<section class="sec escuro-2 prova-num" aria-label="Números da {{NOME}}">
+  <div class="wrap">
+    <ul class="numeros">
+      <li><strong>{{prova.n1}}</strong><span>{{prova.l1}}</span></li>
+      <li><strong>{{prova.n2}}</strong><span>{{prova.l2}}</span></li>
+      <li><strong>{{prova.n3}}</strong><span>{{prova.l3}}</span></li>
+      <li><strong>{{prova.n4}}</strong><span>{{prova.l4}}</span></li>
+    </ul>
+  </div>
+</section>
+<!--/if:provaSocial.numeros-->
+<!--if:provaSocial.depoimentos-->
+<section class="sec claro" aria-label="Depoimentos">
+  <div class="wrap estreito">
+    <figure class="depoimento"><blockquote><p>{{depoimento.texto}}</p></blockquote><figcaption><b>{{depoimento.nome}}</b>, {{depoimento.cargo}} · {{depoimento.cidade}}</figcaption></figure>
+  </div>
+</section>
+<!--/if:provaSocial.depoimentos-->
+<!--if:provaSocial.logosClientes-->
+<section class="sec claro-2" aria-label="Quem usa a {{NOME}}">
+  <div class="wrap"><ul class="logos"><!-- um <li><img src="/clientes/NOME.svg" alt="NOME DA EMPRESA"></li> por cliente autorizado --></ul></div>
+</section>
+<!--/if:provaSocial.logosClientes-->

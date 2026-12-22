@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[page.title]]</title>
+<meta name="description" content="[[page.desc]]">
+<meta name="robots" content="[[page.robots]]">
+<meta name="base-path" content="{{base}}">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="[[page.canonical]]">
+<link rel="icon" type="image/png" href="/marca/sofrete-simbolo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{NOME}}">
+<meta property="og:title" content="[[page.title]]">
+<meta property="og:description" content="[[page.desc]]">
+<meta property="og:url" content="[[page.canonical]]">
+<!--if:og.imagem--><meta property="og:image" content="{{site.url}}/marca/og-sofrete.png"><meta name="twitter:card" content="summary_large_image"><!--/if:og.imagem-->
+<link rel="preload" href="/fontes/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fontes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/pre.js"></script>
+[[page.faqld]]
+<!--if:og.imagem--><!--/if:og.imagem-->
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+{{inc:icones}}
+<!--if:aviso.faixaTopo--><div class="aviso-topo">{{aviso.texto}}</div><!--/if:aviso.faixaTopo-->
+{{inc:header}}
+<main id="conteudo">
+[[page.body]]
+</main>
+{{inc:footer}}
+<script src="/js/site.js" defer></script>
+</body>
+</html>
